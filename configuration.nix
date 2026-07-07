@@ -8,6 +8,8 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./modules/cli-tools.nix
+      ./modules/docker.nix
       ./modules/gh.nix
       ./modules/nix.nix
     ];
@@ -42,7 +44,7 @@
   users.users."diewehmut" = {
     isNormalUser = true;
     description = "diewehmut";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" ];
     packages = with pkgs; [];
   };
 
@@ -50,6 +52,8 @@
   nixpkgs.config.allowUnfree = true;
 
   Funktion.modules = {
+    cli-tools.enable = true;
+    docker.enable = true;
     gh.enable = true;
     nix.enable = true;
   };
@@ -58,7 +62,6 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    wget
     git
     nodejs_24 
   ];
