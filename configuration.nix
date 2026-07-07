@@ -11,6 +11,7 @@
       ./modules/cli-tools.nix
       ./modules/docker.nix
       ./modules/gh.nix
+      ./modules/nezha-agent.nix
       ./modules/nix.nix
     ];
 
@@ -55,6 +56,7 @@
     cli-tools.enable = true;
     docker.enable = true;
     gh.enable = true;
+    nezha-agent.enable = true;
     nix.enable = true;
   };
 
